@@ -61,6 +61,10 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["viabilidad"]  # prototipos de la fase 0, congelados
+
+[tool.ruff.lint.isort]
+known-first-party = ["puntociego"]
 ```
 
 - [ ] **Paso 3: crear `README.md`**
