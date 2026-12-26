@@ -3,7 +3,7 @@
 ¿Qué errores en los datos de supernovas podrían fabricar la señal de energía oscura
 variable sin que las pruebas estadísticas los noten?
 
-Proyecto en desarrollo. Resultados de la fase 2: `docs/fase-2/resultados.md`. Diseño: `docs/superpowers/specs/2026-12-25-punto-ciego-design.md`.
+Proyecto en desarrollo. Resultados: `docs/fase-2/resultados.md` y `docs/fase-3/resultados.md`. Diseño: `docs/superpowers/specs/2026-12-25-punto-ciego-design.md`.
 
 ## Uso
 

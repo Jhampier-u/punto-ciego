@@ -28,13 +28,13 @@
 - Modificar: `src/puntociego/defectos.py`
 - Prueba: `tests/test_peorcaso.py`
 
-- [ ] **Paso 0: crear la rama**
+- [x] **Paso 0: crear la rama**
 
 ```bash
 git switch fase-2 && git switch -c fase-3
 ```
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_peorcaso.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_peorcaso.py`
 
 ```python
 import numpy as np
@@ -105,12 +105,12 @@ def test_margen_minimo_fabrica_la_senal(en_z):
     assert r.huella <= 1.96
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_peorcaso.py -v`
 Esperado: FALLA con `No module named 'puntociego.peorcaso'`
 
-- [ ] **Paso 3: modificar** `src/puntociego/ceguera.py` con este parche (`git apply`)
+- [x] **Paso 3: modificar** `src/puntociego/ceguera.py` con este parche (`git apply`)
 
 ```diff
 diff --git a/src/puntociego/ceguera.py b/src/puntociego/ceguera.py
@@ -146,7 +146,7 @@ index 4c66c4f..3802ce0 100644
          return self.problema.ajusta(False, y).chi2 - w0wa, float(np.sqrt(max(w0wa, 0.0)))
 ```
 
-- [ ] **Paso 4: modificar** `src/puntociego/defectos.py` con este parche (`git apply`)
+- [x] **Paso 4: modificar** `src/puntociego/defectos.py` con este parche (`git apply`)
 
 ```diff
 diff --git a/src/puntociego/defectos.py b/src/puntociego/defectos.py
@@ -179,7 +179,7 @@ index a27214d..efa5e87 100644
  
 ```
 
-- [ ] **Paso 5: crear** `src/puntociego/peorcaso.py`
+- [x] **Paso 5: crear** `src/puntociego/peorcaso.py`
 
 ```python
 """El peor error posible: el que mas senal fabrica sin pasarse de los margenes ni delatarse.
@@ -322,12 +322,12 @@ def margen_minimo(
     return float(np.exp(brentq(falta, bajo, alto, xtol=1e-4)))
 ```
 
-- [ ] **Paso 6: comprobar que pasa**
+- [x] **Paso 6: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_peorcaso.py -v`
 Esperado: 6 pruebas pasan, incluida la del escalón de Samsing y Linder
 
-- [ ] **Paso 7: guardar**
+- [x] **Paso 7: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -342,13 +342,13 @@ git commit -m "feat: peor caso con cota demostrable" -m "Co-Authored-By: Claude 
 - Modificar: `src/puntociego/ajuste.py`
 - Prueba: `tests/test_simulacion.py`
 
-- [ ] **Paso 0: añadir la dependencia**
+- [x] **Paso 0: añadir la dependencia**
 
 ```bash
 uv add threadpoolctl
 ```
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_simulacion.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_simulacion.py`
 
 ```python
 import numpy as np
@@ -380,12 +380,12 @@ def test_formulas_frente_a_universos_simulados():
     assert diferencia.mean() == pytest.approx(c.senal, abs=3.5 * error)
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_simulacion.py -v`
 Esperado: FALLA con `No module named 'puntociego.simulacion'`
 
-- [ ] **Paso 3: modificar** `src/puntociego/ajuste.py` con este parche (`git apply`)
+- [x] **Paso 3: modificar** `src/puntociego/ajuste.py` con este parche (`git apply`)
 
 ```diff
 diff --git a/src/puntociego/ajuste.py b/src/puntociego/ajuste.py
@@ -414,7 +414,7 @@ index 113441b..f55a14c 100644
          n = ["om"]
 ```
 
-- [ ] **Paso 4: crear** `src/puntociego/simulacion.py`
+- [x] **Paso 4: crear** `src/puntociego/simulacion.py`
 
 ```python
 """Universos simulados: comprueban las formulas con ajustes no lineales completos."""
@@ -484,12 +484,12 @@ def simula(
     return Simulacion(r[:, 0], r[:, 1])
 ```
 
-- [ ] **Paso 5: comprobar que pasa**
+- [x] **Paso 5: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_simulacion.py -v`
 Esperado: 1 prueba pasa (unos 25 s). Si falla, **parar** e investigar; no cambiar la semilla ni la tolerancia
 
-- [ ] **Paso 6: guardar**
+- [x] **Paso 6: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -503,7 +503,7 @@ git commit -m "feat: universos simulados" -m "Co-Authored-By: Claude Opus 5.6 <n
 - Crear: `src/puntociego/informe.py`
 - Prueba: `tests/test_informe.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_informe.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_informe.py`
 
 ```python
 from puntociego import informe
@@ -539,12 +539,12 @@ def test_markdown():
     assert "| 6.0 % (5.0 %) | 2.10 (2.00) |" in texto
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_informe.py -v`
 Esperado: FALLA con `cannot import name 'informe'`
 
-- [ ] **Paso 3: crear** `src/puntociego/informe.py`
+- [x] **Paso 3: crear** `src/puntociego/informe.py`
 
 ```python
 """Informe del peor caso: busqueda y simulaciones, en JSON y en Markdown."""
@@ -741,12 +741,12 @@ def principal() -> None:
     print("escrito", SALIDA / "peor_caso.md", "y", SALIDA / "peor_caso.json")
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_informe.py -v`
 Esperado: 1 prueba pasa
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -754,19 +754,19 @@ git add src/puntociego/informe.py tests/test_informe.py
 git commit -m "feat: informe del peor caso" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 ```
 
-- [ ] **Paso 6: añadir el comando** en `pyproject.toml`, debajo de `puntociego-mapa`:
+- [x] **Paso 6: añadir el comando** en `pyproject.toml`, debajo de `puntociego-mapa`:
 
 ```toml
 puntociego-peor = "puntociego.informe:principal"
 ```
 
-- [ ] **Paso 7: actualizar el uso** en `README.md`, debajo de la línea de `puntociego-mapa`:
+- [x] **Paso 7: actualizar el uso** en `README.md`, debajo de la línea de `puntociego-mapa`:
 
 ```text
     uv run puntociego-peor    # genera resultados/peor_caso.md y peor_caso.json (unos 6 minutos)
 ```
 
-- [ ] **Paso 8: generar el informe y guardar**
+- [x] **Paso 8: generar el informe y guardar**
 
 ```bash
 uv sync
@@ -783,7 +783,7 @@ Esperado: `escrito resultados/peor_caso.md y resultados/peor_caso.json`. Las fal
 - Crear: `docs/fase-3/resultados.md`
 - Modificar: `README.md`
 
-- [ ] **Paso 1: escribir `docs/fase-3/resultados.md`**. Comparar antes cada cifra con `resultados/peor_caso.json`; si alguna difiere, **parar** y averiguar por qué.
+- [x] **Paso 1: escribir `docs/fase-3/resultados.md`**. Comparar antes cada cifra con `resultados/peor_caso.json`; si alguna difiere, **parar** y averiguar por qué.
 
 ````markdown
 # Fase 3: el peor caso
@@ -815,9 +815,9 @@ Tablas completas en `resultados/peor_caso.md`. Datos: DES-Dovekie + DESI DR2 + C
 - No se ha hecho ninguna prueba sobre los datos reales. Esto no dice si la energía oscura cambia.
 ````
 
-- [ ] **Paso 2: enlazarlo en `README.md`**. Cambiar ``Resultados de la fase 2: `docs/fase-2/resultados.md`.`` por ``Resultados: `docs/fase-2/resultados.md` y `docs/fase-3/resultados.md`.``
+- [x] **Paso 2: enlazarlo en `README.md`**. Cambiar ``Resultados de la fase 2: `docs/fase-2/resultados.md`.`` por ``Resultados: `docs/fase-2/resultados.md` y `docs/fase-3/resultados.md`.``
 
-- [ ] **Paso 3: comprobación final**
+- [x] **Paso 3: comprobación final**
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
@@ -825,7 +825,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 
 Esperado: sin avisos y `53 passed`.
 
-- [ ] **Paso 4: guardar y comprobar que no queda nada suelto**
+- [x] **Paso 4: guardar y comprobar que no queda nada suelto**
 
 ```bash
 git add docs README.md
