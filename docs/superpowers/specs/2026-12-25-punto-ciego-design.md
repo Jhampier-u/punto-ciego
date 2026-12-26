@@ -37,8 +37,9 @@ De `res_punto_ciego.txt`. "Amplitud" es la que fabrica, en promedio, toda la se�
 | 2509.13220 | Compara un desfase con energía oscura flexible mediante evidencia bayesiana |
 | 2612.06929 | Proyecta decisiones de modelado sobre los parámetros |
 | MNRAS stag1868, 2609.04334, SSRN 7524597 | Quitan bloques de datos |
+| Samsing y Linder (0908.2637); March y otros (1101.1521) | Buscan el peor error dentro de unas cotas, para misiones futuras y sin exigir que pase inadvertido |
 
-Lo que no encontré: medir a la vez fabricación y huella, y buscar automáticamente el **peor error compatible con los márgenes publicados**. Novedad estimada: media-alta. La búsqueda se basó sobre todo en resúmenes; la fase 1 incluye leer estos artículos completos.
+Lo que no encontré: exigir a la vez que el error **fabrique la señal y pase inadvertido**, con los márgenes publicados de cada fuente y sobre los datos actuales. Buscar el peor caso no es nuevo y se citará a Samsing y Linder. Novedad: media. Detalle en `docs/fase-1/novedad.md` (revisado el 26 de diciembre).
 
 ## 3. Alcance
 
@@ -103,6 +104,7 @@ Una página con un control por error. Al moverlo se ve cuánta señal falsa crea
 | Materia con DESI solo, LCDM | 0,2975 ± 0,001 |
 | Materia con DES-Dovekie solo, LCDM | 0,330 ± 0,002 |
 | Lineal frente a exacto | Diferencia < 5 % en fabricación, para los errores del catálogo |
+| Peor caso sin límite de huella y con cotas uniformes | Es un escalón, como en Samsing y Linder |
 | Falsas alarmas simuladas | 5 % dentro del error de muestreo |
 | Potencia simulada frente a fórmula | Coincide dentro del error de muestreo |
 | Orden de las supernovas | Los metadatos de DES vienen en otro orden que la covarianza: se cruza por identificador y se verifica |

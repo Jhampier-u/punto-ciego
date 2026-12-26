@@ -10,7 +10,7 @@
 
 **Diseño:** `docs/superpowers/specs/2026-12-25-punto-ciego-design.md`
 
-**Estado del código:** todo el Python de este plan se ejecutó en una carpeta temporal con Python 3.14: 27 pruebas pasan. No se han probado el flujo de GitHub Actions ni la descarga desde las URL fijadas por versión (las pruebas usaron los ficheros ya descargados, con esas mismas sumas).
+**Estado del código:** todo el Python de este plan se ejecutó en una carpeta temporal con Python 3.14: 27 pruebas pasan. Ejecutado el 26 de diciembre: la descarga desde cero también funciona. No se ha probado el flujo de GitHub Actions. De MNRAS stag1868 solo se leyó el resumen.
 
 **Orden:** `cosmologia` va antes que `datos` porque no depende de nada. Los metadatos por supernova de DES se dejan para la fase 2, donde los necesita `defectos`; allí irá la prueba del orden de las supernovas.
 
@@ -21,7 +21,7 @@
 **Archivos:**
 - Crear: `.gitignore`, `pyproject.toml`, `README.md`, `src/puntociego/__init__.py`, `.github/workflows/pruebas.yml`
 
-- [ ] **Paso 1: crear `.gitignore`**
+- [x] **Paso 1: crear `.gitignore`**
 
 ```gitignore
 # material del curso: no es nuestro y no se publica
@@ -35,7 +35,7 @@ __pycache__/
 .ruff_cache/
 ```
 
-- [ ] **Paso 2: crear `pyproject.toml`**
+- [x] **Paso 2: crear `pyproject.toml`**
 
 ```toml
 [project]
@@ -67,7 +67,7 @@ extend-exclude = ["viabilidad"]  # prototipos de la fase 0, congelados
 known-first-party = ["puntociego"]
 ```
 
-- [ ] **Paso 3: crear `README.md`**
+- [x] **Paso 3: crear `README.md`**
 
 ````markdown
 # Punto Ciego
@@ -91,13 +91,13 @@ Pantheon+, DES-Dovekie y DESI DR2 BAO, a través de los repositorios de Cobaya.
 Este proyecto no los redistribuye.
 ````
 
-- [ ] **Paso 4: crear `src/puntociego/__init__.py`**
+- [x] **Paso 4: crear `src/puntociego/__init__.py`**
 
 ```python
 """Puntos ciegos de la evidencia de energia oscura variable."""
 ```
 
-- [ ] **Paso 5: crear `.github/workflows/pruebas.yml`**
+- [x] **Paso 5: crear `.github/workflows/pruebas.yml`**
 
 ```yaml
 name: pruebas
@@ -116,7 +116,7 @@ jobs:
       - run: uv run pytest -q
 ```
 
-- [ ] **Paso 6: instalar y reutilizar los datos ya descargados**
+- [x] **Paso 6: instalar y reutilizar los datos ya descargados**
 
 ```bash
 uv sync --python 3.14
@@ -126,7 +126,7 @@ cp viabilidad/datos/{pantheonplus.dat,pantheonplus.cov,dovekie_hd.csv,dovekie_co
 
 Esperado: `uv sync` termina sin errores y crea `uv.lock`.
 
-- [ ] **Paso 7: iniciar git y comprobar que no entra nada indebido**
+- [x] **Paso 7: iniciar git y comprobar que no entra nada indebido**
 
 ```bash
 git init -b main
@@ -136,7 +136,7 @@ git status --short
 
 Esperado: **no** aparece nada de `Documentación/`, `datos/` ni `viabilidad/datos/`. Si aparece, corregir `.gitignore` antes de seguir.
 
-- [ ] **Paso 8: guardar y crear la rama de trabajo**
+- [x] **Paso 8: guardar y crear la rama de trabajo**
 
 ```bash
 git commit -m "chore: estructura inicial y documentos de fase 0"
@@ -149,7 +149,7 @@ git switch -c fase-1
 - Crear: `src/puntociego/cosmologia.py`
 - Prueba: `tests/test_cosmologia.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_cosmologia.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_cosmologia.py`
 
 ```python
 import camb
@@ -201,12 +201,12 @@ def test_rechaza_universo_sin_expansion():
         cos.hubble(0.5, cos.Parametros(5.0, 0.7, 0.022, w0=1.0))
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_cosmologia.py -v`
 Esperado: FALLA con `cannot import name 'cosmologia'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/cosmologia.py`
+- [x] **Paso 3: implementar** `src/puntociego/cosmologia.py`
 
 ```python
 """Distancias, BAO y CMB comprimido en un universo plano w0waCDM. Funciones puras."""
@@ -325,12 +325,12 @@ def theta_star(p: Parametros) -> float:
     return _CALIBRACION * _theta_star_sin_calibrar(p)
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_cosmologia.py -v`
 Esperado: 11 pruebas pasan
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -344,7 +344,7 @@ git commit -m "feat: distancias, BAO y theta* validados con CAMB"
 - Crear: `src/puntociego/datos.py`
 - Prueba: `tests/test_datos.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_datos.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_datos.py`
 
 ```python
 import numpy as np
@@ -386,12 +386,12 @@ def test_desi_tiene_trece_medidas():
     assert set(b.tipos) == {"DV_over_rs", "DM_over_rs", "DH_over_rs"}
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_datos.py -v`
 Esperado: FALLA con `cannot import name 'datos'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/datos.py`
+- [x] **Paso 3: implementar** `src/puntociego/datos.py`
 
 ```python
 """Descarga verificada y lectura de los datos publicos."""
@@ -557,12 +557,12 @@ def principal() -> None:
         print("ok", ruta(nombre))
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_datos.py -v`
 Esperado: 5 pruebas pasan
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -570,7 +570,7 @@ git add src/puntociego/datos.py tests/test_datos.py
 git commit -m "feat: descarga verificada y lectura de catalogos"
 ```
 
-- [ ] **Paso 6: probar la descarga real desde cero**
+- [x] **Paso 6: probar la descarga real desde cero**
 
 ```bash
 PUNTOCIEGO_DATOS=datos_prueba uv run puntociego-datos && rm -r datos_prueba
@@ -584,7 +584,7 @@ Esperado: seis líneas `ok`. Descarga unos 40 MB. Un `DatosCorruptos` significa 
 - Crear: `src/puntociego/ajuste.py`
 - Prueba: `tests/test_ajuste.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_ajuste.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_ajuste.py`
 
 ```python
 import numpy as np
@@ -627,12 +627,12 @@ def test_sigmas_reproduce_la_tabla_de_desi(dchi2, publicado):
     assert sigmas(dchi2) == pytest.approx(publicado, abs=0.05)
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_ajuste.py -v`
 Esperado: FALLA con `No module named 'puntociego.ajuste'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/ajuste.py`
+- [x] **Paso 3: implementar** `src/puntociego/ajuste.py`
 
 ```python
 """Ajuste no lineal de LCDM y w0waCDM, y linealizacion alrededor del mejor ajuste."""
@@ -765,12 +765,12 @@ def sigmas(delta_chi2: float, grados: int = 2) -> float:
     return float(norm.isf(chi2.sf(max(delta_chi2, 0.0), grados) / 2))
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_ajuste.py -v`
 Esperado: 7 pruebas pasan
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -785,7 +785,7 @@ git commit -m "feat: ajuste no lineal y linealizacion"
 
 No hay código nuevo: esta tarea es la condición para continuar.
 
-- [ ] **Paso 1: escribir la prueba**
+- [x] **Paso 1: escribir la prueba**
 
 ```python
 """Valores publicados. Si uno falla, no se sigue adelante con el proyecto."""
@@ -820,12 +820,12 @@ def test_desi_con_pantheonplus():
     assert mejora(p) == pytest.approx(4.9, abs=0.2)  # 2503.14738, tabla 6
 ```
 
-- [ ] **Paso 2: ejecutarla**
+- [x] **Paso 2: ejecutarla**
 
 Ejecutar: `uv run pytest tests/test_reproduccion.py -v`
 Esperado: 4 pruebas pasan. Si alguna falla, **parar** e investigar; no ampliar las tolerancias.
 
-- [ ] **Paso 3: ejecutar todo y guardar**
+- [x] **Paso 3: ejecutar todo y guardar**
 
 ```bash
 uv run pytest -q
@@ -840,12 +840,12 @@ Esperado: `27 passed`.
 **Archivos:**
 - Crear: `docs/fase-1/novedad.md`
 
-- [ ] **Paso 1: leer completos** estos artículos:
+- [x] **Paso 1: leer completos** estos artículos:
   - arXiv 2511.08580, 2409.18668, 2509.13220, 2612.06929, 2609.04334
   - MNRAS stag1868
   - SSRN 7524597 (D. Li): la web bloquea el acceso automático, así que el usuario debe descargar el PDF
 
-- [ ] **Paso 2: escribir `docs/fase-1/novedad.md`** con una fila por artículo y estas columnas exactas:
+- [x] **Paso 2: escribir `docs/fase-1/novedad.md`** con una fila por artículo y estas columnas exactas:
 
 ```markdown
 | Artículo | Errores que estudia | ¿Mide la señal falsa? | ¿Mide si el error se detectaría? | ¿Busca el peor caso con márgenes? | Sección que lo demuestra |
@@ -857,7 +857,7 @@ Debajo de la tabla, una conclusión con una de estas tres decisiones:
   - **Ajustar:** alguno responde "sí" en dos de ellas; indicar qué parte queda libre.
   - **Parar:** alguno responde "sí" en las tres.
 
-- [ ] **Paso 3: guardar**
+- [x] **Paso 3: guardar**
 
 ```bash
 git add docs/fase-1/novedad.md
@@ -866,7 +866,7 @@ git commit -m "docs: revision de novedad"
 
 ### Tarea 7: Cierre de la fase
 
-- [ ] **Paso 1: comprobación final**
+- [x] **Paso 1: comprobación final**
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
