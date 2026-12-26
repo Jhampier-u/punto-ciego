@@ -1,0 +1,1 @@
+('desfase', 0.04)          n=200 aceptadas=0.1325 k: mediana 7 [5, 11] P(k<=4)=0.01 P(k<=5)=0.14

@@ -1,0 +1,15 @@
+
+===== pantheon+: 1590 supernovas =====
+T exacto = 7.52; T linealizado = 7.52
+T sin LRG2 (z=0.706) de BAO: 5.22
+Verificacion con reajuste exacto no lineal:
+  quitando   1: T aproximado   6.54 | T exacto   6.54
+  quitando   2: T aproximado   6.07 | T exacto   6.07
+  quitando  21: T aproximado   2.23 | T exacto   2.20
+Simulaciones (1000): T = 7.16 +- 0.29
+  bajar de 2 sigma: observado   2 (0.13 %) | simulado mediana 2 [1, 4] | P(sim <= obs) = 0.628, P(sim >= obs) = 0.801
+  bajar de 1 sigma: observado  21 (1.32 %) | simulado mediana 20 [14, 28] | P(sim <= obs) = 0.646, P(sim >= obs) = 0.461
+  fraccion a z<0.1 entre las quitadas: 0.62 | simulado 0.68 +- 0.11 | en toda la muestra 0.40
+Primeras 12: 2010ai(z=0.018, carto=66), 2009bv(z=0.038, carto=65), Gaia16acv(z=0.079, carto=150), 390471(z=0.371, carto=15), 2004fz(z=0.017, carto=57), 2007hx(z=0.079, carto=5), 1997dg(z=0.030, carto=62), PS16fbb(z=0.051, carto=150), 2002jy(z=0.020, carto=63), 06D4co(z=0.435, carto=4), 1992bs(z=0.064, carto=50), 2001az(z=0.041, carto=63)
+Por cartografiado: {1: 2, 4: 1, 5: 1, 10: 2, 15: 3, 50: 1, 57: 2, 62: 1, 63: 2, 65: 2, 66: 1, 150: 3}
+[60 s]

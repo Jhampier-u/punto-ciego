@@ -1,0 +1,15 @@
+
+===== dovekie: 1820 supernovas =====
+T exacto = 10.69; T linealizado = 10.69
+T sin LRG2 (z=0.706) de BAO: 7.82
+Verificacion con reajuste exacto no lineal:
+  quitando   1: T aproximado   9.65 | T exacto   9.65
+  quitando   8: T aproximado   5.82 | T exacto   5.81
+  quitando  27: T aproximado   2.29 | T exacto   2.19
+Simulaciones (1000): T = 10.33 +- 0.42
+  bajar de 2 sigma: observado   8 (0.44 %) | simulado mediana 8 [5, 11] | P(sim <= obs) = 0.704, P(sim >= obs) = 0.548
+  bajar de 1 sigma: observado  27 (1.48 %) | simulado mediana 27 [18, 44] | P(sim <= obs) = 0.518, P(sim >= obs) = 0.541
+  fraccion a z<0.1 entre las quitadas: 0.85 | simulado 0.85 +- 0.09 | en toda la muestra 0.11
+Primeras 12: 165(z=0.061, carto=65), 1469(z=0.661, carto=10), 70(z=0.033, carto=64), 30(z=0.029, carto=150), 122(z=0.046, carto=64), 45(z=0.031, carto=64), 86(z=0.036, carto=150), 153(z=0.053, carto=5), 20(z=0.028, carto=64), 176(z=0.069, carto=64), 99(z=0.038, carto=65), 111(z=0.041, carto=63)
+Por cartografiado: {5: 2, 10: 4, 63: 2, 64: 9, 65: 3, 150: 7}
+[72 s]

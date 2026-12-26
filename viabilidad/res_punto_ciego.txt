@@ -1,0 +1,18 @@
+
+dovekie: T observado 10.69
+defecto                      dT con 0.04 amplitud p/ T obs huella (sig) P(detectar) 5%
+desfase z<0.1                       7.60             0.047         2.13           0.57
+desfase z<0.05                      3.79             0.067         4.15           0.99
+desfase z>0.6                       3.17             0.073         6.61           1.00
+deriva lineal en z                  2.88             0.077         1.85           0.46
+deriva en log(1+z)                  1.64             0.102         1.47           0.31
+escalon DES/PS1/etc z>0.3           9.68             0.042         2.77           0.79
+
+pantheon+: T observado 7.52
+defecto                      dT con 0.04 amplitud p/ T obs huella (sig) P(detectar) 5%
+desfase z<0.1                       8.94             0.037         2.12           0.57
+desfase z<0.05                      5.03             0.049         3.39           0.92
+desfase z>0.6                       0.55             0.148         7.99           1.00
+deriva lineal en z                  1.91             0.079         1.90           0.48
+deriva en log(1+z)                  1.16             0.102         1.39           0.28
+escalon DES/PS1/etc z>0.3           7.70             0.040         2.96           0.84

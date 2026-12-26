@@ -1,0 +1,9 @@
+# material del curso: no es nuestro y no se publica
+Documentación/
+# datos descargables
+datos/
+viabilidad/datos/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

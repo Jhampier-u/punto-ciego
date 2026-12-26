@@ -1,0 +1,1 @@
+('atipicas', 5, 4.0)       n=200 aceptadas=0.0126 k: mediana 5 [3, 24] P(k<=4)=0.30 P(k<=5)=0.51 aciertos entre las quitadas=0.53

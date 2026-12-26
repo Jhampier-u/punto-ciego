@@ -1,0 +1,10 @@
+C:\Users\USUARIO\AppData\Local\Temp\claude\s\304248698736\scratchpad\viab\cosmo.py:173: RuntimeWarning: invalid value encountered in log10
+  sal.append(5 * np.log10((1 + self.zhel) * d) + x[3])
+DESI solo, LCDM: Om = 0.2972  (publicado 0.2975 +- 0.0086)
+Dovekie solo, LCDM: Om = 0.3303  (publicado 0.330 +- 0.015), chi2 = 1631.4 (1640.3)
+caso                               N  dchi2  publ. sigma      w0      wa   w0,wa publ.
+DESI + CMB comprimido              0   8.02    8.0  2.36  -0.449  -1.641   (-0.43, -1.72)   [0.2s] chi2=6.9
+DESI + Pantheon+ (sin CMB)      1590   4.90    4.9  1.72  -0.890  -0.213   (-0.888, -0.17)   [1.0s] chi2=1411.3
+DESI + CMB + Pantheon+          1590   7.52   10.7  2.27  -0.854  -0.525   (-0.838, -0.62)   [1.1s] chi2=1413.0
+DESI + CMB + DES-Dovekie        1820  10.69   13.5  2.82  -0.822  -0.645   (-0.803, -0.72)   [0.5s] chi2=1639.1
+Solo DES-Dovekie                1820   7.30    6.1  2.23  -0.168  -0.282   (-0.5, -7.5)   [10.2s] chi2=1624.1
