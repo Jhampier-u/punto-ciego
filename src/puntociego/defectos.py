@@ -8,6 +8,7 @@ from . import datos
 from .datos import Supernovas
 
 MIN_CARTOGRAFIADO = 20  # supernovas necesarias para estudiar un cartografiado por separado
+TRAMOS = 20  # divisiones en z para buscar errores de forma libre
 
 
 @dataclass(frozen=True)
@@ -43,6 +44,15 @@ def _formas(sn: Supernovas) -> dict[str, tuple[str, np.ndarray]]:
         if MIN_CARTOGRAFIADO <= cuantas < len(sn):
             formas[f"desfase cartografiado {c}"] = ("mag", sn.cartografiado == c)
     return {k: (u, np.asarray(g, float)) for k, (u, g) in formas.items()}
+
+
+def libres_en_z(z: np.ndarray, tramos: int = TRAMOS) -> np.ndarray:
+    """Columnas para cualquier error que dependa solo de z: un valor por tramo.
+
+    Los tramos tienen el mismo numero de supernovas.
+    """
+    bordes = np.quantile(z, np.linspace(0, 1, tramos + 1))
+    return np.eye(tramos)[np.clip(np.searchsorted(bordes, z, side="right") - 1, 0, tramos - 1)]
 
 
 def margen_implicito(g: np.ndarray, peso: np.ndarray, fuentes: np.ndarray) -> float:

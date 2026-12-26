@@ -31,9 +31,15 @@ class Ceguera:
         lcdm = problema.linealiza(nulo)
         w0wa = problema.linealiza(replace(nulo, libres=problema.libres(True)))
         n = len(problema.sn)
-        self._universo = lcdm.prediccion
+        self.universo = lcdm.prediccion
         self._fabrica = (lcdm.proyector - w0wa.proyector)[:n, :n]
         self._delata = w0wa.proyector[:n, :n]
+
+    def matrices(self, patrones: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Fabricacion y huella al cuadrado, como formas cuadraticas de los coeficientes."""
+        f = patrones.T @ self._fabrica @ patrones
+        h = patrones.T @ self._delata @ patrones
+        return (f + f.T) / 2, (h + h.T) / 2
 
     def peor_direccion(self, patrones: np.ndarray) -> np.ndarray:
         """Combinacion de norma 1 de las columnas que mas senal fabrica."""
@@ -56,7 +62,7 @@ class Ceguera:
         return float(np.sqrt(self.senal / f)) if f > 0 else float("inf")
 
     def _exacta(self, g: np.ndarray, amplitud: float) -> tuple[float, float]:
-        y = self._universo.copy()
+        y = self.universo.copy()
         y[: len(g)] += amplitud * g
         w0wa = self.problema.ajusta(True, y).chi2
         return self.problema.ajusta(False, y).chi2 - w0wa, float(np.sqrt(max(w0wa, 0.0)))
