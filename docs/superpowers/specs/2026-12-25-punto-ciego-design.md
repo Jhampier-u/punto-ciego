@@ -67,14 +67,14 @@ Paquete de Python con un sitio web estático. Cada módulo se puede probar por s
 
 ## 5. Método
 
-Sea g el patrón de un error y a su amplitud. Con las matrices proyectadas de cada modelo:
+Sea g el patrón de un error y a su amplitud. Se supone un universo LCDM, así que las matrices proyectadas de los dos modelos se calculan en el mejor ajuste LCDM (precisado en la fase 2):
 
 - Fabricación media: `a² (gᵀP0 g − gᵀP1 g)`
 - Huella: `a √(gᵀP1 g)`
 
 **Peor caso.** Se combinan los errores del catálogo y se maximiza la fabricación con dos límites: huella por debajo de un umbral y amplitudes dentro del margen publicado. El segundo límite es imprescindible: sin él, un error idéntico a la energía oscura variable sería invisible e infinito. Es un problema de autovalores generalizado que se resuelve recorriendo un multiplicador.
 
-**Márgenes.** DES publica matrices separadas para unas 25 fuentes de error (calibración, polvo, masa de la galaxia, velocidades y otras). De ahí salen patrones y márgenes reales. Para Pantheon+ no he comprobado que exista ese desglose; si no existe, se usarán patrones genéricos y se indicará.
+**Márgenes.** DES publica matrices separadas para unas 25 fuentes de error (calibración, polvo, masa de la galaxia, velocidades y otras). De ahí salen patrones y márgenes reales. Pantheon+ también publica un desglose (14 matrices, unos 460 MB), pendiente de decidir si se usa; mientras tanto lleva patrones genéricos sin margen.
 
 **Aviso de doble conteo.** La covarianza total ya incluye esos errores. Se calculará todo con la covarianza estadística y con la total, y se explicará la diferencia.
 
