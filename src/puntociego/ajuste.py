@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.linalg import block_diag
+from scipy.linalg import block_diag, solve_triangular
 from scipy.optimize import least_squares
 from scipy.stats import chi2, norm
 
@@ -52,6 +52,10 @@ class Problema:
         self.y = np.concatenate(valores)
         self.precision = block_diag(*bloques)
         self._raiz = np.linalg.cholesky(self.precision).T  # precision = raiz' raiz
+
+    def colorea(self, ruido: np.ndarray) -> np.ndarray:
+        """Convierte ruido independiente de varianza 1 en ruido con la covarianza de los datos."""
+        return solve_triangular(self._raiz, ruido)
 
     def libres(self, w0wa: bool) -> tuple[str, ...]:
         """Parametros que los datos pueden determinar; el resto queda fijo."""

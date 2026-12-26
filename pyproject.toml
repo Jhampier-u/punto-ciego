@@ -4,7 +4,11 @@ version = "0.1.0"
 description = "Que errores en supernovas pueden fabricar la senal de energia oscura variable sin ser detectados"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["numpy>=2.1", "scipy>=1.15"]
+dependencies = [
+    "numpy>=2.1",
+    "scipy>=1.15",
+    "threadpoolctl>=3.8.0",
+]
 
 [dependency-groups]
 dev = ["pytest>=8", "camb>=2.0", "ruff>=0.9"]
