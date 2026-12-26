@@ -10,6 +10,7 @@ Proyecto en desarrollo. Resultados de la fase 2: `docs/fase-2/resultados.md`. Di
     uv sync
     uv run puntociego-datos   # descarga y verifica unos 190 MB
     uv run puntociego-mapa    # genera resultados/mapa.md y mapa.json
+    uv run puntociego-peor    # genera resultados/peor_caso.md y peor_caso.json (unos 6 minutos)
     uv run pytest
 
 Los datos se guardan en `datos/`; se puede cambiar con `PUNTOCIEGO_DATOS`.
