@@ -24,13 +24,13 @@
 - Modificar: `src/puntociego/datos.py`
 - Prueba: `tests/test_datos_des.py`
 
-- [ ] **Paso 0: crear la rama**
+- [x] **Paso 0: crear la rama**
 
 ```bash
 git switch fase-1 && git switch -c fase-2
 ```
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_datos_des.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_datos_des.py`
 
 ```python
 import numpy as np
@@ -66,12 +66,12 @@ def test_el_patron_de_masa_afecta_a_las_masas_correctas():
     assert patron[dentro].mean() > 5 * patron[~dentro].mean()
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_datos_des.py -v`
 Esperado: 3 pruebas fallan; la primera, con `module 'puntociego.datos' has no attribute 'tabla_des'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/datos.py` (contenido completo)
+- [x] **Paso 3: implementar** `src/puntociego/datos.py` (contenido completo)
 
 ```python
 """Descarga verificada y lectura de los datos publicos."""
@@ -321,12 +321,12 @@ def principal() -> None:
         print("ok", ruta(nombre))
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_datos_des.py -v`
 Esperado: 3 pruebas pasan. La primera vez descarga unos 150 MB
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -334,7 +334,7 @@ git add src/puntociego/datos.py tests/test_datos_des.py
 git commit -m "feat: patrones de error de DES por fuente" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 ```
 
-- [ ] **Paso 6: guardar los datos en caché en la integración continua.** Reemplazar `.github/workflows/pruebas.yml` por:
+- [x] **Paso 6: guardar los datos en caché en la integración continua.** Reemplazar `.github/workflows/pruebas.yml` por:
 
 ```yaml
 name: pruebas
@@ -368,7 +368,7 @@ git commit -m "ci: guardar los datos en cache" -m "Co-Authored-By: Claude Opus 5
 - Crear: `src/puntociego/defectos.py`
 - Prueba: `tests/test_defectos.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_defectos.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_defectos.py`
 
 ```python
 import numpy as np
@@ -396,12 +396,12 @@ def test_genericos_sin_margen_en_pantheonplus():
     assert {"desfase z<0.1", "deriva lineal"} <= {d.nombre for d in lista}
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_defectos.py -v`
 Esperado: FALLA con `cannot import name 'defectos'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/defectos.py` (contenido completo)
+- [x] **Paso 3: implementar** `src/puntociego/defectos.py` (contenido completo)
 
 ```python
 """Catalogo de errores: que patron deja cada uno en las distancias de las supernovas."""
@@ -474,12 +474,12 @@ def genericos(sn: Supernovas) -> list[Defecto]:
     ]
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_defectos.py -v`
 Esperado: 3 pruebas pasan
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -493,7 +493,7 @@ git commit -m "feat: catalogo de errores publicados y genericos" -m "Co-Authored
 - Crear: `src/puntociego/ceguera.py`
 - Prueba: `tests/test_ceguera.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_ceguera.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_ceguera.py`
 
 ```python
 import numpy as np
@@ -564,12 +564,12 @@ def test_lineal_frente_a_exacto_publicados(c):
         assert exacta == pytest.approx(c.fabricacion(g, 3.0), rel=0.05, abs=0.01), d.nombre
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_ceguera.py -v`
 Esperado: FALLA con `No module named 'puntociego.ceguera'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/ceguera.py` (contenido completo)
+- [x] **Paso 3: implementar** `src/puntociego/ceguera.py` (contenido completo)
 
 ```python
 """Cuanta senal falsa fabrica un error y con que facilidad se detectaria."""
@@ -657,12 +657,12 @@ class Ceguera:
         return exacta, self._exacta(g, signo * exacta)[1], False
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_ceguera.py -v`
 Esperado: 11 pruebas pasan. Entre ellas está el criterio de la fase: lineal y exacto difieren menos del 5 %. Si falla, **parar** e investigar; no ampliar la tolerancia
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -676,7 +676,7 @@ git commit -m "feat: fabricacion, huella y potencia" -m "Co-Authored-By: Claude 
 - Crear: `src/puntociego/mapa.py`
 - Prueba: `tests/test_mapa.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_mapa.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_mapa.py`
 
 ```python
 import json
@@ -697,12 +697,12 @@ def test_mapa_de_pantheonplus():
     assert "| desfase z<0.1 | mag | — |" in mapa.markdown(m)
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_mapa.py -v`
 Esperado: FALLA con `cannot import name 'mapa'`
 
-- [ ] **Paso 3: implementar** `src/puntociego/mapa.py` (contenido completo)
+- [x] **Paso 3: implementar** `src/puntociego/mapa.py` (contenido completo)
 
 ```python
 """Mapa de ceguera: una fila por error, en JSON y en Markdown."""
@@ -785,12 +785,12 @@ def principal() -> None:
     print("escrito", SALIDA / "mapa.md", "y", SALIDA / "mapa.json")
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_mapa.py -v`
 Esperado: 1 prueba pasa
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -798,19 +798,19 @@ git add src/puntociego/mapa.py tests/test_mapa.py
 git commit -m "feat: mapa de ceguera" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 ```
 
-- [ ] **Paso 6: añadir el comando** en `pyproject.toml`, debajo de `puntociego-datos`:
+- [x] **Paso 6: añadir el comando** en `pyproject.toml`, debajo de `puntociego-datos`:
 
 ```toml
 puntociego-mapa = "puntociego.mapa:principal"
 ```
 
-- [ ] **Paso 7: actualizar el uso** en `README.md`. Cambiar `# descarga y verifica unos 40 MB` por `# descarga y verifica unos 190 MB` y añadir debajo de esa línea:
+- [x] **Paso 7: actualizar el uso** en `README.md`. Cambiar `# descarga y verifica unos 40 MB` por `# descarga y verifica unos 190 MB` y añadir debajo de esa línea:
 
 ```text
     uv run puntociego-mapa    # genera resultados/mapa.md y mapa.json
 ```
 
-- [ ] **Paso 8: generar el mapa y guardar**
+- [x] **Paso 8: generar el mapa y guardar**
 
 ```bash
 uv sync
@@ -826,7 +826,7 @@ Esperado: `escrito resultados/mapa.md y resultados/mapa.json`. Tarda alrededor d
 **Archivos:**
 - Crear: `docs/fase-2/resultados.md`
 
-- [ ] **Paso 1: escribir `docs/fase-2/resultados.md`**. Comparar antes cada cifra con `resultados/mapa.md`; si alguna difiere, **parar** y averiguar por qué.
+- [x] **Paso 1: escribir `docs/fase-2/resultados.md`**. Comparar antes cada cifra con `resultados/mapa.md`; si alguna difiere, **parar** y averiguar por qué.
 
 ````markdown
 # Fase 2: mapa de ceguera
@@ -862,7 +862,7 @@ La deriva logarítmica es el mayor punto ciego encontrado: fabrica toda la seña
 - Pantheon+ también publica un desglose por fuentes, pero no se ha usado.
 ````
 
-- [ ] **Paso 2: comprobación final**
+- [x] **Paso 2: comprobación final**
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
@@ -870,7 +870,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 
 Esperado: sin avisos y `45 passed`.
 
-- [ ] **Paso 3: guardar y comprobar que no queda nada suelto**
+- [x] **Paso 3: guardar y comprobar que no queda nada suelto**
 
 ```bash
 git add docs

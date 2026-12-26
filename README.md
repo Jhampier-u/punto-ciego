@@ -3,7 +3,7 @@
 ¿Qué errores en los datos de supernovas podrían fabricar la señal de energía oscura
 variable sin que las pruebas estadísticas los noten?
 
-Proyecto en desarrollo. Diseño: `docs/superpowers/specs/2026-12-25-punto-ciego-design.md`.
+Proyecto en desarrollo. Resultados de la fase 2: `docs/fase-2/resultados.md`. Diseño: `docs/superpowers/specs/2026-12-25-punto-ciego-design.md`.
 
 ## Uso
 
@@ -17,4 +17,5 @@ Los datos se guardan en `datos/`; se puede cambiar con `PUNTOCIEGO_DATOS`.
 ## Datos
 
 Pantheon+, DES-Dovekie y DESI DR2 BAO, a través de los repositorios de Cobaya.
+Los errores de DES por fuente vienen de su repositorio público (`des-science/DES-SN5YR`).
 Este proyecto no los redistribuye.
