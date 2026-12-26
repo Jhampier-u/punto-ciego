@@ -57,8 +57,9 @@ Paquete de Python con un sitio web estático. Cada módulo se puede probar por s
 | `cosmologia` | Distancias, BAO y CMB para unos parámetros | — |
 | `ajuste` | Ajuste no lineal y linealización; devuelve las matrices P0 y P1 | `datos`, `cosmologia` |
 | `defectos` | Catálogo de errores: cada uno es un vector por supernova, con nombre, unidad y margen publicado | `datos` |
-| `ceguera` | Fabricación, huella y potencia de cada error; búsqueda del peor caso | `ajuste`, `defectos` |
-| `simulacion` | Universos simulados y comprobación de tasas | `ajuste`, `defectos` |
+| `ceguera` | Fabricación, huella y potencia de cada error | `ajuste` |
+| `peorcaso` | Búsqueda del peor caso, con cota demostrable | — |
+| `simulacion` | Universos simulados y comprobación de tasas | `ajuste`, `ceguera` |
 | `informe` | Tablas, figuras y JSON para la web | `ceguera`, `simulacion` |
 
 **Flujo:** datos → ajuste → matrices → fabricación y huella → peor caso → verificación por simulación → JSON → web.
@@ -72,7 +73,7 @@ Sea g el patrón de un error y a su amplitud. Se supone un universo LCDM, así q
 - Fabricación media: `a² (gᵀP0 g − gᵀP1 g)`
 - Huella: `a √(gᵀP1 g)`
 
-**Peor caso.** Se combinan los errores del catálogo y se maximiza la fabricación con dos límites: huella por debajo de un umbral y amplitudes dentro del margen publicado. El segundo límite es imprescindible: sin él, un error idéntico a la energía oscura variable sería invisible e infinito. Es un problema de autovalores generalizado que se resuelve recorriendo un multiplicador.
+**Peor caso.** Se combinan los errores del catálogo y se maximiza la fabricación con dos límites: huella por debajo de un umbral y amplitudes dentro del margen publicado. El segundo límite es imprescindible: sin él, un error idéntico a la energía oscura variable sería invisible e infinito. Como w0waCDM solo añade dos parámetros, se reduce a una familia de problemas convexos cuyo dual da una cota demostrable (precisado en la fase 3). "Umbral" significa que se detecte como mucho la mitad de las veces. Además de las fuentes de DES se busca entre todos los errores que dependan solo de z.
 
 **Márgenes.** DES publica matrices separadas para unas 25 fuentes de error (calibración, polvo, masa de la galaxia, velocidades y otras). De ahí salen patrones y márgenes reales. Pantheon+ también publica un desglose (14 matrices, unos 460 MB), pendiente de decidir si se usa; mientras tanto lleva patrones genéricos sin margen.
 
