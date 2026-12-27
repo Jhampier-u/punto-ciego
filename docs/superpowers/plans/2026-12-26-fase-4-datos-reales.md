@@ -27,13 +27,13 @@
 - Modificar: `src/puntociego/ajuste.py`
 - Prueba: `tests/test_contraste.py`
 
-- [ ] **Paso 0: crear la rama**
+- [x] **Paso 0: crear la rama**
 
 ```bash
 git switch fase-3 && git switch -c fase-4
 ```
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_contraste.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_contraste.py`
 
 ```python
 """Solo universos simulados: ninguna prueba contrasta los datos reales."""
@@ -105,12 +105,12 @@ def test_regla_de_decision(amplitud, necesaria, p, decision):
     assert decide(amplitud, 1.0, necesaria, p) == decision
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_contraste.py -v`
 Esperado: FALLA con `No module named 'puntociego.contraste'`
 
-- [ ] **Paso 3: modificar** `src/puntociego/ajuste.py` con este parche (`git apply`)
+- [x] **Paso 3: modificar** `src/puntociego/ajuste.py` con este parche (`git apply`)
 
 ```diff
 diff --git a/src/puntociego/ajuste.py b/src/puntociego/ajuste.py
@@ -135,7 +135,7 @@ index f55a14c..e8e988d 100644
          """Parametros que los datos pueden determinar; el resto queda fijo."""
 ```
 
-- [ ] **Paso 4: crear** `src/puntociego/contraste.py`
+- [x] **Paso 4: crear** `src/puntociego/contraste.py`
 
 ```python
 """Busca en unos datos el rastro de cada error del catalogo, con w0waCDM libre.
@@ -270,12 +270,12 @@ def analiza(familia: Familia, y: np.ndarray, con_senal: bool = True) -> list[dic
     return filas
 ```
 
-- [ ] **Paso 5: comprobar que pasa**
+- [x] **Paso 5: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_contraste.py -v`
 Esperado: 10 pruebas pasan (unos 25 s)
 
-- [ ] **Paso 6: guardar**
+- [x] **Paso 6: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -289,7 +289,7 @@ git commit -m "feat: contraste de errores con reglas fijadas" -m "Co-Authored-By
 - Crear: `src/puntociego/registro.py`
 - Prueba: `tests/test_registro.py`
 
-- [ ] **Paso 1: escribir la prueba** en `tests/test_registro.py`
+- [x] **Paso 1: escribir la prueba** en `tests/test_registro.py`
 
 ```python
 """El cierre se prueba en un repositorio de mentira; aqui no se abren los datos reales."""
@@ -392,12 +392,12 @@ def test_ensayo_del_informe_con_un_universo_simulado():
     assert "| cerca | " in markdown_resultado(r)
 ```
 
-- [ ] **Paso 2: comprobar que falla**
+- [x] **Paso 2: comprobar que falla**
 
 Ejecutar: `uv run pytest tests/test_registro.py -v`
 Esperado: FALLA con `cannot import name 'registro'`
 
-- [ ] **Paso 3: crear** `src/puntociego/registro.py`
+- [x] **Paso 3: crear** `src/puntociego/registro.py`
 
 ```python
 """Registro previo de la fase 4 y apertura de los datos reales, una sola vez.
@@ -660,12 +660,12 @@ def abre() -> None:
     _escribe("datos_reales", r, markdown_resultado(r))
 ```
 
-- [ ] **Paso 4: comprobar que pasa**
+- [x] **Paso 4: comprobar que pasa**
 
 Ejecutar: `uv run pytest tests/test_registro.py -v`
 Esperado: 9 pruebas pasan
 
-- [ ] **Paso 5: guardar**
+- [x] **Paso 5: guardar**
 
 ```bash
 uv run ruff format . && uv run ruff check .
@@ -673,21 +673,21 @@ git add src/puntociego/registro.py tests/test_registro.py
 git commit -m "feat: registro previo y cierre de los datos reales" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 ```
 
-- [ ] **Paso 6: añadir los comandos** en `pyproject.toml`, debajo de `puntociego-peor`:
+- [x] **Paso 6: añadir los comandos** en `pyproject.toml`, debajo de `puntociego-peor`:
 
 ```toml
 puntociego-registro = "puntociego.registro:registra"
 puntociego-abrir = "puntociego.registro:abre"
 ```
 
-- [ ] **Paso 7: actualizar el uso** en `README.md`, debajo de la línea de `puntociego-peor`:
+- [x] **Paso 7: actualizar el uso** en `README.md`, debajo de la línea de `puntociego-peor`:
 
 ```text
     uv run puntociego-registro  # fija las pruebas antes de mirar los datos reales
     uv run puntociego-abrir     # las ejecuta una sola vez; exige la etiqueta registro-fase-4
 ```
 
-- [ ] **Paso 8: guardar**
+- [x] **Paso 8: guardar**
 
 ```bash
 uv sync
@@ -700,7 +700,7 @@ git commit -m "feat: comandos de registro y apertura" -m "Co-Authored-By: Claude
 **Archivos:**
 - Crear: `docs/fase-4/protocolo.md`, `resultados/registro.md`, `resultados/registro.json`
 
-- [ ] **Paso 1: escribir `docs/fase-4/protocolo.md`**
+- [x] **Paso 1: escribir `docs/fase-4/protocolo.md`**
 
 ````markdown
 # Protocolo de la fase 4
@@ -749,7 +749,7 @@ Este ciego no es perfecto:
 - Una etiqueta local no demuestra ante terceros cuándo se escribió. Solo lo haría publicarla antes de abrir.
 ````
 
-- [ ] **Paso 2: generar el registro**
+- [x] **Paso 2: generar el registro**
 
 ```bash
 uv run puntociego-registro
@@ -757,7 +757,7 @@ uv run puntociego-registro
 
 Esperado: `escrito resultados/registro.md y resultados/registro.json`. Comprobar que los porcentajes del protocolo (21, 10, 50 y 32 %) coinciden con la tabla.
 
-- [ ] **Paso 3: comprobación completa antes de congelar**
+- [x] **Paso 3: comprobación completa antes de congelar**
 
 ```bash
 uv run ruff check . && uv run ruff format --check . && uv run pytest -q
@@ -765,7 +765,7 @@ uv run ruff check . && uv run ruff format --check . && uv run pytest -q
 
 Esperado: sin avisos y `72 passed`. Después de la etiqueta ya no se puede tocar el código.
 
-- [ ] **Paso 4: comprobar que el cierre funciona**
+- [x] **Paso 4: comprobar que el cierre funciona**
 
 ```bash
 uv run puntociego-abrir
@@ -773,7 +773,7 @@ uv run puntociego-abrir
 
 Esperado: `No se abren los datos reales: falta la etiqueta registro-fase-4`.
 
-- [ ] **Paso 5: guardar y etiquetar**
+- [x] **Paso 5: guardar y etiquetar**
 
 ```bash
 git add docs resultados
