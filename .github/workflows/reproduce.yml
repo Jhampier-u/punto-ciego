@@ -1,0 +1,15 @@
+# Prueba de que otra persona puede reproducirlo: maquina limpia, datos descargados de su origen.
+name: reproduce
+on: workflow_dispatch
+jobs:
+  desde-cero:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked
+      - run: uv run puntociego-datos
+      - run: uv run puntociego-mapa
+      - run: uv run puntociego-peor
+      - run: uv run puntociego-verifica
