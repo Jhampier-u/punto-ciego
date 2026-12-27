@@ -19,6 +19,8 @@ puntociego-mapa = "puntociego.mapa:principal"
 puntociego-peor = "puntociego.informe:principal"
 puntociego-registro = "puntociego.registro:registra"
 puntociego-abrir = "puntociego.registro:abre"
+puntociego-verifica = "puntociego.verifica:principal"
+puntociego-web = "puntociego.web:principal"
 
 [build-system]
 requires = ["hatchling"]
