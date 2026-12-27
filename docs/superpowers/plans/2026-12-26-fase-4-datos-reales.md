@@ -782,7 +782,7 @@ git status --short
 git tag -a registro-fase-4 -m "Registro previo de la fase 4"
 ```
 
-- [ ] **Paso 6: PARAR.** Enseñar el registro al usuario y preguntarle si se abren los datos. Es irreversible, y es el último momento para publicar la etiqueta como prueba de fecha ante terceros.
+- [x] **Paso 6: PARAR.** Enseñar el registro al usuario y preguntarle si se abren los datos. Es irreversible, y es el último momento para publicar la etiqueta como prueba de fecha ante terceros.
 
 ### Tarea 4: Abrir los datos reales (solo con un sí del usuario)
 
@@ -790,7 +790,7 @@ git tag -a registro-fase-4 -m "Registro previo de la fase 4"
 - Crear: `resultados/datos_reales.md`, `resultados/datos_reales.json`, `docs/fase-4/resultados.md`
 - Modificar: `README.md`
 
-- [ ] **Paso 1: abrir**
+- [x] **Paso 1: abrir**
 
 ```bash
 uv run puntociego-abrir
@@ -798,14 +798,14 @@ uv run puntociego-abrir
 
 Esperado: `escrito resultados/datos_reales.md y resultados/datos_reales.json`. **No repetir ni cambiar nada según lo que salga.**
 
-- [ ] **Paso 2: guardar de inmediato, antes de interpretar**
+- [x] **Paso 2: guardar de inmediato, antes de interpretar**
 
 ```bash
 git add resultados
 git commit -m "feat: resultado de los datos reales" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 ```
 
-- [ ] **Paso 3: escribir `docs/fase-4/resultados.md`** con este texto. En el lugar de `<!-- conclusion -->` va, sin cambiar una palabra, el campo `conclusion` de `resultados/datos_reales.json`.
+- [x] **Paso 3: escribir `docs/fase-4/resultados.md`** con este texto. En el lugar de `<!-- conclusion -->` va, sin cambiar una palabra, el campo `conclusion` de `resultados/datos_reales.json`.
 
 ````markdown
 # Fase 4: datos reales
@@ -830,9 +830,9 @@ Protocolo y reglas, escritos antes de mirar: `docs/fase-4/protocolo.md`. Tabla c
 - Esto no decide si la energía oscura cambia.
 ````
 
-- [ ] **Paso 4: enlazarlo en `README.md`**. Cambiar ``Resultados: `docs/fase-2/resultados.md` y `docs/fase-3/resultados.md`.`` por ``Resultados: `docs/fase-2/resultados.md`, `docs/fase-3/resultados.md` y `docs/fase-4/resultados.md`.``
+- [x] **Paso 4: enlazarlo en `README.md`**. Cambiar ``Resultados: `docs/fase-2/resultados.md` y `docs/fase-3/resultados.md`.`` por ``Resultados: `docs/fase-2/resultados.md`, `docs/fase-3/resultados.md` y `docs/fase-4/resultados.md`.``
 
-- [ ] **Paso 5: comprobar y guardar**
+- [x] **Paso 5: comprobar y guardar**
 
 ```bash
 uv run ruff check . && uv run pytest -q
@@ -843,4 +843,4 @@ git status --short
 
 Esperado: `72 passed` y `git status` no muestra nada.
 
-- [ ] **Paso 6: presentar los resultados al usuario** y pedir su visto bueno antes de planificar la fase 5.
+- [x] **Paso 6: presentar los resultados al usuario** y pedir su visto bueno antes de planificar la fase 5.
