@@ -1,0 +1,101 @@
+/* Motivo: la hoja de una perimetria, la prueba que dibuja el punto ciego del ojo. */
+:root {
+  --hoja: #e6ecea;
+  --tinta: #14211e;
+  --tinta-2: #4c5c58;
+  --raya: #bccac5;
+  --mancha: #c4321c;
+  font: 1.0625rem/1.55 'Atkinson Hyperlegible Next Variable', sans-serif;
+  color: var(--tinta);
+  background: var(--hoja);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+#app { max-width: 76rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 3rem) 3rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--mancha); outline-offset: 3px; }
+
+nav { display: flex; justify-content: flex-end; align-items: center; gap: 1.5rem; }
+button { font: inherit; color: inherit; background: none; border: 1.5px solid var(--tinta); border-radius: 2rem; padding: 0.35rem 0.95rem; cursor: pointer; }
+button:hover { background: var(--tinta); color: var(--hoja); }
+.idioma { border: 0; padding: 0.35rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+.idioma:hover { background: none; color: inherit; text-decoration-thickness: 2px; }
+
+h1 { font-size: clamp(3.5rem, 15vw, 11rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.04em; margin: 1.5rem 0 2rem -0.04em; }
+h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 750; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 0.7rem; text-wrap: balance; }
+h3 { font-size: 1.0625rem; margin: 1.6rem 0 0.4rem; }
+p { max-width: 62ch; margin: 0 0 1rem; }
+.pregunta { font-size: clamp(1.3rem, 3vw, 1.9rem); line-height: 1.25; max-width: 30ch; text-wrap: balance; }
+
+.ojo { display: flex; justify-content: space-between; align-items: center; width: min(100%, 26rem); margin: 3.5rem 0 1rem; }
+.cruz { width: 1.6rem; height: 1.6rem; background: linear-gradient(var(--tinta), var(--tinta)) center / 100% 3px no-repeat, linear-gradient(var(--tinta), var(--tinta)) center / 3px 100% no-repeat; }
+.mancha { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--mancha); }
+.prueba { color: var(--tinta-2); max-width: 44ch; }
+
+section { border-top: 1.5px solid var(--tinta); margin-top: 4.5rem; padding-top: 1.4rem; }
+.instrumento { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
+.intro { grid-column: 1 / -1; }
+.vista { position: sticky; top: 1rem; }
+.resultado { min-height: 7.2rem; }
+.veredicto { font-size: 1.7rem; font-weight: 750; line-height: 1.1; margin: 0 0 0.4rem; }
+.veredicto.ciego { color: var(--mancha); }
+.lectura { margin: 0; }
+.rotulo { color: var(--tinta-2); font-size: 0.9375rem; margin: 0.8rem 0 0.3rem; }
+.grafico { position: relative; }
+.grafico svg { display: block; max-width: 100%; overflow: visible; }
+
+svg text { fill: var(--tinta); font-size: 15px; }
+.fila text { stroke: var(--hoja); stroke-width: 5px; paint-order: stroke; }
+svg .marca { fill: var(--tinta-2); font: 13px 'Atkinson Hyperlegible Mono Variable', monospace; }
+svg .eje { fill: var(--tinta-2); font-size: 14px; }
+.rejilla { stroke: var(--raya); }
+.rejilla.fuerte { stroke: var(--tinta-2); }
+.ciega { fill: var(--tinta); }
+svg .ciega-texto { fill: var(--hoja); font-size: 18px; font-weight: 700; }
+.trayecto { fill: none; stroke: var(--mancha); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.punto { fill: var(--mancha); stroke: var(--hoja); stroke-width: 2; }
+svg .fuera { font-weight: 700; }
+.linea-error { fill: none; stroke: var(--mancha); stroke-width: 2.5; stroke-linejoin: round; }
+.linea-senal { fill: none; stroke: var(--tinta); stroke-width: 2; stroke-dasharray: 7 5; }
+.guia { stroke: var(--tinta-2); pointer-events: none; }
+.nota { position: absolute; top: 1.6rem; transform: translateX(-50%); background: var(--tinta); color: var(--hoja); font-size: 0.8125rem; line-height: 1.35; padding: 0.35rem 0.6rem; width: max-content; max-width: 15rem; pointer-events: none; }
+.limite { stroke: var(--mancha); stroke-width: 2; }
+.fila line, .fila path { stroke: var(--tinta-2); stroke-width: 2; fill: none; }
+.fila circle { fill: var(--tinta-2); stroke: var(--hoja); stroke-width: 2; }
+.abierta line, .abierta path { stroke: var(--tinta); stroke-width: 4; }
+.abierta circle { fill: var(--tinta); }
+.abierta text { font-weight: 700; }
+
+.ejemplos { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.control { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.4rem 0; cursor: pointer; }
+.control output { font-family: 'Atkinson Hyperlegible Mono Variable', monospace; font-size: 0.875rem; color: var(--tinta-2); align-self: center; }
+.control.activo { font-weight: 700; }
+.control.activo output { color: var(--tinta); }
+/* El cero esta en el centro: el relleno va del centro al mando, no desde la izquierda. */
+input[type='range'] {
+  --a: min(50%, var(--v, 50%));
+  --b: max(50%, var(--v, 50%));
+  grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; cursor: pointer; appearance: none;
+  background:
+    linear-gradient(var(--tinta-2), var(--tinta-2)) center / 1.5px 0.9rem no-repeat,
+    linear-gradient(90deg, var(--raya) var(--a), var(--mancha) var(--a) var(--b), var(--raya) var(--b)) center / 100% 4px no-repeat;
+}
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 2px solid var(--hoja); background: var(--tinta-2); }
+input[type='range']::-moz-range-thumb { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 2px solid var(--hoja); background: var(--tinta-2); }
+.activo input[type='range']::-webkit-slider-thumb { background: var(--mancha); }
+.activo input[type='range']::-moz-range-thumb { background: var(--mancha); }
+details { margin-top: 1.2rem; }
+summary { cursor: pointer; font-weight: 700; padding: 0.4rem 0; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+th, td { text-align: left; padding: 0.4rem 1rem 0.4rem 0; border-bottom: 1px solid var(--raya); white-space: nowrap; font-weight: 400; font-variant-numeric: tabular-nums; }
+thead th { font-weight: 700; }
+ul { max-width: 62ch; padding-left: 1.2rem; }
+li { margin-bottom: 0.4rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; border-top: 1.5px solid var(--tinta); margin-top: 4.5rem; padding-top: 1.2rem; }
+
+@media (max-width: 56rem) {
+  .instrumento { grid-template-columns: minmax(0, 1fr); }
+  .vista { position: static; }
+}
