@@ -53,9 +53,13 @@ class Problema:
         self.precision = block_diag(*bloques)
         self._raiz = np.linalg.cholesky(self.precision).T  # precision = raiz' raiz
 
-    def colorea(self, ruido: np.ndarray) -> np.ndarray:
+    def colorea(self, ruido: np.ndarray, traspuesta: bool = False) -> np.ndarray:
         """Convierte ruido independiente de varianza 1 en ruido con la covarianza de los datos."""
-        return solve_triangular(self._raiz, ruido)
+        return solve_triangular(self._raiz, ruido, trans="T" if traspuesta else "N")
+
+    def blanquea(self, residuo: np.ndarray) -> np.ndarray:
+        """Inversa de colorea: residuos independientes y de varianza 1."""
+        return self._raiz @ residuo
 
     def libres(self, w0wa: bool) -> tuple[str, ...]:
         """Parametros que los datos pueden determinar; el resto queda fijo."""
