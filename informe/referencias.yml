@@ -1,0 +1,54 @@
+desi:
+  type: article
+  title: "DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints"
+  author: ["DESI Collaboration"]
+  date: 2025
+  parent: { type: periodical, title: "Phys. Rev. D", volume: 112 }
+  page-range: "083515"
+  url: "https://arxiv.org/abs/2503.14738"
+dovekie:
+  type: article
+  title: "The Dark Energy Survey Supernova Program: A Reanalysis Of Cosmology Results And Evidence For Evolving Dark Energy With An Updated Type Ia Supernova Calibration"
+  author: ["Popovic, B.", "others"]
+  date: 2025
+  url: "https://arxiv.org/abs/2511.07517"
+samsing:
+  type: article
+  title: "Generating and Analyzing Constrained Dark Energy Equations of State and Systematics Functions"
+  author: ["Samsing, Johan", "Linder, Eric V."]
+  date: 2010
+  parent: { type: periodical, title: "Phys. Rev. D", volume: 81 }
+  page-range: "043533"
+  url: "https://arxiv.org/abs/0908.2637"
+march:
+  type: article
+  title: "Robustness to systematics for future dark energy probes"
+  author: ["March, M. C.", "Trotta, R.", "Amendola, L.", "Huterer, D."]
+  date: 2011
+  parent: { type: periodical, title: "MNRAS", volume: 415 }
+  page-range: "143-152"
+  url: "https://arxiv.org/abs/1101.1521"
+dhawan:
+  type: article
+  title: "The axis of systematic bias in SN Ia cosmology and implications for DESI 2024 results"
+  author: ["Dhawan, Suhail", "Popovic, Brodie", "Goobar, Ariel"]
+  date: 2024
+  url: "https://arxiv.org/abs/2409.18668"
+sharma:
+  type: article
+  title: "Exploring the Impact of Systematic Bias in Type Ia Supernova Cosmology Across Diverse Dark Energy Parametrizations"
+  author: ["Sharma, Drishti", "Mukherjee, Purba", "Sen, Anjan A", "others"]
+  date: 2025
+  url: "https://arxiv.org/abs/2511.08580"
+ormondroyd:
+  type: article
+  title: "Dynamic or Systematic? Bayesian model selection between dark energy and supernova biases"
+  author: ["Ormondroyd, A. N.", "Handley, W. J.", "Hobson, M. P.", "others"]
+  date: 2025
+  url: "https://arxiv.org/abs/2509.13220"
+holme:
+  type: article
+  title: "How Supernova Modeling Choices Project onto Cosmological Parameters"
+  author: ["Holme, Steven", "Appleby, Stephen"]
+  date: 2026
+  url: "https://arxiv.org/abs/2612.06929"

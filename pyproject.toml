@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8", "camb>=2.0", "ruff>=0.9"]
+informe = ["matplotlib>=3.11", "typst>=0.15"]
 
 [project.scripts]
 puntociego-datos = "puntociego.datos:principal"
