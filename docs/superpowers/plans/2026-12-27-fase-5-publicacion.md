@@ -36,13 +36,13 @@
 - Modificar: `pyproject.toml`
 - Prueba: `tests/test_web.py`, `tests/test_verifica.py`
 
-- [ ] **Paso 0: crear la rama**
+- [x] **Paso 0: crear la rama**
 
 ```bash
 git switch fase-4 && git switch -c fase-5
 ```
 
-- [ ] **Paso 1: escribir las pruebas**
+- [x] **Paso 1: escribir las pruebas**
 
 **Fichero `tests/test_verifica.py`**
 
@@ -109,7 +109,7 @@ def test_el_fichero_de_la_web_esta_al_dia(r):
     assert diferencias(r, json.loads(DESTINO.read_text(encoding="utf-8"))) == []
 ```
 
-- [ ] **Paso 2: comprobar que fallan**
+- [x] **Paso 2: comprobar que fallan**
 
 ```bash
 uv run pytest -q tests/test_verifica.py tests/test_web.py
@@ -117,7 +117,7 @@ uv run pytest -q tests/test_verifica.py tests/test_web.py
 
 Esperado: error de importación, `No module named 'puntociego.verifica'`.
 
-- [ ] **Paso 3: escribir los módulos**
+- [x] **Paso 3: escribir los módulos**
 
 **Fichero `src/puntociego/web.py`**
 
@@ -299,14 +299,14 @@ def principal() -> None:
         raise SystemExit("los resultados publicados no se reproducen")
 ```
 
-- [ ] **Paso 4: declarar las órdenes** en `pyproject.toml`, debajo de `puntociego-abrir`
+- [x] **Paso 4: declarar las órdenes** en `pyproject.toml`, debajo de `puntociego-abrir`
 
 ```toml
 puntociego-verifica = "puntociego.verifica:principal"
 puntociego-web = "puntociego.web:principal"
 ```
 
-- [ ] **Paso 5: generar y comprobar**
+- [x] **Paso 5: generar y comprobar**
 
 ```bash
 uv run puntociego-web
@@ -317,7 +317,7 @@ uv run ruff check . && uv run ruff format --check .
 
 Esperado: `escrito web/public/datos.json`, `7 passed`, y `coincide` en `mapa`, `peor_caso`, `registro` y `datos_reales`.
 
-- [ ] **Paso 6: guardar**
+- [x] **Paso 6: guardar**
 
 ```bash
 git add src tests pyproject.toml web
@@ -331,7 +331,7 @@ git commit -m "feat: datos para la web y verificador de resultados" -m "Co-Autho
 - Modificar: `.gitignore`
 - Prueba: `web/src/modelo.test.ts`
 
-- [ ] **Paso 1: preparar el proyecto**
+- [x] **Paso 1: preparar el proyecto**
 
 **Fichero `web/package.json`**
 
@@ -426,7 +426,7 @@ web/dist/
 cd web && npm install
 ```
 
-- [ ] **Paso 2: escribir la prueba.** Compara las fórmulas con las combinaciones calculadas por Python.
+- [x] **Paso 2: escribir la prueba.** Compara las fórmulas con las combinaciones calculadas por Python.
 
 **Fichero `web/src/modelo.test.ts`**
 
@@ -483,7 +483,7 @@ it('los dos idiomas tienen los mismos textos y nombran cada error', () => {
 })
 ```
 
-- [ ] **Paso 3: comprobar que falla**
+- [x] **Paso 3: comprobar que falla**
 
 ```bash
 cd web && npm test
@@ -491,7 +491,7 @@ cd web && npm test
 
 Esperado: falla porque no existe `./modelo`.
 
-- [ ] **Paso 4: escribir el modelo y los textos**
+- [x] **Paso 4: escribir el modelo y los textos**
 
 **Fichero `web/src/modelo.ts`**
 
@@ -744,9 +744,9 @@ export function unidad(clave: string, idioma: Idioma): string {
 }
 ```
 
-- [ ] **Paso 5: comprobar que pasa.** `cd web && npm test`. Esperado: `11 passed`.
+- [x] **Paso 5: comprobar que pasa.** `cd web && npm test`. Esperado: `11 passed`.
 
-- [ ] **Paso 6: escribir los gráficos, la página y los estilos**
+- [x] **Paso 6: escribir los gráficos, la página y los estilos**
 
 **Fichero `web/src/graficos.ts`**
 
@@ -1126,7 +1126,7 @@ footer { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; border-top: 1.5px s
 }
 ```
 
-- [ ] **Paso 7: compilar y mirar**
+- [x] **Paso 7: compilar y mirar**
 
 ```bash
 cd web && npm run build && npm run preview
@@ -1137,7 +1137,7 @@ Comprobar en 1280 y 375 px de ancho, en español e inglés:
   - No hay desplazamiento horizontal ni errores en la consola.
   - Los 35 controles tienen etiqueta y se mueven con el teclado.
 
-- [ ] **Paso 8: guardar**
+- [x] **Paso 8: guardar**
 
 ```bash
 git add web .gitignore
@@ -1150,7 +1150,7 @@ git commit -m "feat: web interactiva en espanol e ingles" -m "Co-Authored-By: Cl
 - Crear: `informe/figuras.py`, `informe/referencias.yml`, `informe/informe.typ`; generados: `informe/fig-worst.svg`, `informe/fig-real.svg`, `informe/informe.pdf`
 - Modificar: `pyproject.toml`, `uv.lock`
 
-- [ ] **Paso 1: añadir las herramientas** en `[dependency-groups]` de `pyproject.toml`
+- [x] **Paso 1: añadir las herramientas** en `[dependency-groups]` de `pyproject.toml`
 
 ```toml
 informe = ["matplotlib>=3.11", "typst>=0.15"]
@@ -1160,7 +1160,7 @@ informe = ["matplotlib>=3.11", "typst>=0.15"]
 uv lock
 ```
 
-- [ ] **Paso 2: escribir los ficheros**
+- [x] **Paso 2: escribir los ficheros**
 
 **Fichero `informe/figuras.py`**
 
@@ -1471,7 +1471,7 @@ The repository downloads the public data, checks it against stored checksums and
 #bibliography("referencias.yml", style: "ieee")
 ```
 
-- [ ] **Paso 3: compilar y leer el PDF entero**
+- [x] **Paso 3: compilar y leer el PDF entero**
 
 ```bash
 uv run --group informe python informe/figuras.py
@@ -1479,7 +1479,7 @@ uv run --group informe python informe/figuras.py
 
 Esperado: `escrito informe/informe.pdf`, 4 páginas. El propio documento se niega a compilar si los datos dejan de decir "ninguna detección" o si alguna fuente de DES deja de estar descartada. Comprobar que las cifras citadas coinciden con `resultados/*.md`.
 
-- [ ] **Paso 4: guardar**
+- [x] **Paso 4: guardar**
 
 ```bash
 git add informe pyproject.toml uv.lock
@@ -1492,7 +1492,7 @@ git commit -m "docs: informe tecnico en ingles" -m "Co-Authored-By: Claude Opus 
 - Crear: `README.es.md`, `LICENSE`, `CITATION.cff`, `.github/workflows/web.yml`, `.github/workflows/reproduce.yml`
 - Modificar: `README.md` (se sustituye entero)
 
-- [ ] **Paso 1: escribir los ficheros**
+- [x] **Paso 1: escribir los ficheros**
 
 **Fichero `README.md`**
 
@@ -1716,7 +1716,7 @@ jobs:
       - run: uv run puntociego-verifica
 ```
 
-- [ ] **Paso 2: comprobar todo**
+- [x] **Paso 2: comprobar todo**
 
 ```bash
 uvx --from cffconvert cffconvert --validate
@@ -1727,7 +1727,7 @@ cd web && npm ci && npm test && npm run build
 
 Esperado: cita válida, `79 passed` y `11 passed`.
 
-- [ ] **Paso 3: guardar**
+- [x] **Paso 3: guardar**
 
 ```bash
 git add README.md README.es.md LICENSE CITATION.cff .github
